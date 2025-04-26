@@ -1,7 +1,7 @@
 
 *.idea
 *.iml
-PlayGround.ipynb
+Play.ipynb
 # Folder view configuration files
 .DS_Store
 Desktop.ini

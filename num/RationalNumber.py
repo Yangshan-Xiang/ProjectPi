@@ -1,3 +1,22 @@
+def greatest_common_divisor(a:int, b:int) -> int:
+    """
+    A function to find the greatest common divisor of a and b using the Euclidean algorithm.
+
+    Parameters:
+        a (int): The first number.
+        b (int): The second number.
+
+    Returns:
+        int: The greatest common divisor of a and b.
+    """
+    if not isinstance(a, int) or not isinstance(b, int):
+        raise TypeError("Input must be integers.")
+    while b != 0:
+        a, b = b, a % b
+    else:
+        return a
+
+
 # Currently only integer is accepted as attributes, and no arithmetic with other types of number
 class RationalNumber:
     """
@@ -16,8 +35,7 @@ class RationalNumber:
 
     """
     def __init__(self, numerator, denominator):
-        from math import gcd  # Later might try to implement this as well
-        d = gcd(numerator, denominator) # To reduce the fraction, only accept integer.
+        d = greatest_common_divisor(numerator, denominator) # To reduce the fraction, only accept integer.
         self.numerator = numerator // d
         self.denominator = denominator // d
 

@@ -1,6 +1,6 @@
 from num.RationalNumber import *
 
-def leibniz_pi(num_terms=5):
+def leibniz_pi(num_terms=100):
     """
     A function which uses the famous Leibniz formula to approximate the value of pi.
 
@@ -8,12 +8,11 @@ def leibniz_pi(num_terms=5):
         num_terms (int): the number of terms to approximate.
 
     Returns:
-
-
+        float: the approximation of the value of pi.
     """
     pi_approx = RationalNumber()
     for k in range(num_terms):
         pi_approx += RationalNumber((-1) ** k, 2 * k + 1)
 
-    return pi_approx * 4
+    return float(pi_approx * 4)
 

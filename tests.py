@@ -1,4 +1,6 @@
 import unittest
+
+from approx.leibniz_pi import leibniz_pi
 from num.RationalNumber import *
 
 class TestFunctions(unittest.TestCase):
@@ -8,6 +10,11 @@ class TestFunctions(unittest.TestCase):
         self.assertEqual(greatest_common_divisor(1071, 462), 21)
         self.assertEqual(greatest_common_divisor(0, 100), 100)
         self.assertEqual(greatest_common_divisor(50, 0), 50)
+
+    def test_leibniz_pi(self):
+        self.assertEqual(leibniz_pi(0), float(0))
+        self.assertEqual(leibniz_pi(1), float(4))
+        self.assertEqual(leibniz_pi(2), 8/3)
 
 if __name__ == '__main__':
     unittest.main()

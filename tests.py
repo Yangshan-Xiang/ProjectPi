@@ -1,7 +1,7 @@
 import unittest
 import math
 from approx.leibniz_pi import leibniz_pi
-from approx.polygon_pi import polygon_pi
+from approx.polygon_pi import polygon_pi, polygon_pi_iter
 from num.RationalNumber import *
 
 class TestFunctions(unittest.TestCase):
@@ -18,7 +18,11 @@ class TestFunctions(unittest.TestCase):
         self.assertEqual(leibniz_pi(2), 8/3)
 
     def test_polygon_pi(self):
-        self.assertEqual(polygon_pi(1), math.sqrt(2)*2)
+        self.assertEqual(polygon_pi(1), math.sqrt(2) * 2)
+
+    def test_polygon_pi_iter(self):
+        self.assertEqual(polygon_pi_iter(0), math.sqrt(2) * 2)
+
 
 if __name__ == '__main__':
     unittest.main()

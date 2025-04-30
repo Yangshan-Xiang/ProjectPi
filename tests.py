@@ -18,7 +18,7 @@ class TestFunctions(unittest.TestCase):
         self.assertEqual(leibniz_pi(2), 8/3)
 
     def test_polygon_pi(self):
-        self.assertEqual(polygon_pi(1), math.sqrt(2) * 22)
+        self.assertEqual(polygon_pi(1), math.sqrt(2) * 2)
 
     def test_polygon_pi_iter(self):
         self.assertEqual(polygon_pi_iter(0), math.sqrt(2) * 2)

@@ -2,5 +2,6 @@ stages:
   - test
 
 test:
+  image: python:3.12
   script:
     - python tests.py

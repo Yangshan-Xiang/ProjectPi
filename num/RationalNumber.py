@@ -6,19 +6,11 @@ class RationalNumber:
     """
     A class to represent a rational number as a fractional number.
 
-    Attributes:
+    Args:
         numerator (int): The numerator of the rational number.
         denominator (int): The denominator of the rational number.
-
-    Methods:
-        __add__(self, other): Add two rational numbers.
-        __sub__(self, other): Subtract two rational numbers.
-        __mul__(self, other): Multiply two rational numbers.
-        __truediv__(self, other): Divide two rational numbers.
-
-
     """
-    def __init__(self, numerator=0, denominator=1):
+    def __init__(self, numerator:int = 0, denominator:int = 1):
         if not isinstance(numerator, int) or not isinstance(denominator, int):
             raise TypeError("Numerator and denominator must be integers.")
         elif denominator == 0:
@@ -29,14 +21,17 @@ class RationalNumber:
         self.denominator = denominator // d
 
     def __float__(self):
-        return float(self.numerator / self.denominator)
+        return self.numerator / self.denominator
 
     def __add__(self, other):
         if isinstance(other, int):
             return RationalNumber(self.numerator + self.denominator * other, self.denominator)
-        else:
+        elif isinstance(other, RationalNumber):
             return RationalNumber(self.numerator * other.denominator + self.denominator * other.numerator
                               , self.denominator * other.denominator)
+        else:
+            return NotImplemented
+
 
     def __radd__(self, other):
         return self.__add__(other)
@@ -44,9 +39,11 @@ class RationalNumber:
     def __sub__(self, other):
         if isinstance(other, int):
             return RationalNumber(self.numerator - self.denominator * other, self.denominator)
-        else:
+        elif isinstance(other, RationalNumber):
             return RationalNumber(self.numerator * other.denominator - self.denominator * other.numerator
                               , self.denominator * other.denominator)
+        else:
+            return NotImplemented
 
     def __rsub__(self, other):
         return self.__sub__(other) * -1
@@ -54,8 +51,10 @@ class RationalNumber:
     def __mul__(self, other):
         if isinstance(other, int):
             return RationalNumber(self.numerator * other, self.denominator)
-        else:
+        elif isinstance(other, RationalNumber):
             return RationalNumber(self.numerator * other.numerator, self.denominator * other.denominator)
+        else:
+            return NotImplemented
 
     def __rmul__(self, other):
         return self.__mul__(other)
@@ -63,14 +62,16 @@ class RationalNumber:
     def __rtruediv__(self, other):
         if isinstance(other, int):
             return RationalNumber(self.denominator * other, self.numerator)
-        else:
+        elif isinstance(other, RationalNumber):
             return RationalNumber(self.denominator * other.numerator, self.numerator * other.denominator)
+        else:
+            return NotImplemented
 
     def __truediv__(self, other):
         return 1 / self.__rtruediv__(other)
 
     def __repr__(self):
-        return f"Rational({self.numerator}, {self.denominator})"
+        return f"RationalNumber({self.numerator}, {self.denominator})"
 
     def __str__(self):
         if self.denominator == 1:

@@ -27,6 +27,19 @@ class TestFunctions(unittest.TestCase):
         self.assertFalse(RationalNumber(1, 2) > RationalNumber(3))
         self.assertTrue(RationalNumber(1, 2) < 3)
 
+    def test_FloatNumber(self):
+        self.assertEqual(str(FloatNumber(123, 2)), '123 × 10 ^ 2')
+
+        self.assertEqual(FloatNumber(123, 2) + FloatNumber(123, 2), FloatNumber(246, 2))
+        self.assertEqual(FloatNumber(123, 2) - FloatNumber(13, 2), 11000)
+        self.assertEqual(FloatNumber(123, 2) * FloatNumber(3, 2), 3690000)
+        self.assertEqual(FloatNumber(123, 2) / FloatNumber(3, 2), 41)
+
+        self.assertEqual(FloatNumber(123, -2) + 1.3, 2.53)
+        self.assertEqual(FloatNumber(123, -2) - 2.8, FloatNumber(-157, -2))
+        self.assertEqual(FloatNumber(121, 2) * 9, FloatNumber(109, 3))
+        self.assertEqual(FloatNumber(12, 2) * 2, FloatNumber(24, 2))
+
 
     def test_to_fraction(self):
         self.assertEqual(to_fraction(1.235), (1235, 1000))

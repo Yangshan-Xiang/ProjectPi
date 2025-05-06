@@ -1,7 +1,7 @@
 from auxili.utils import *
 
 
-# Currently only integer is accepted as attributes, only supports arithmetic with itself and int.
+
 class RationalNumber:
     """
     A class to represent a rational number as a fractional number.
@@ -16,59 +16,99 @@ class RationalNumber:
         elif denominator == 0:
             raise ValueError("Denominator cannot be zero.")
 
-        d = greatest_common_divisor(numerator, denominator) # To reduce the fraction, only accept integer.
-        self.numerator = numerator // d
-        self.denominator = denominator // d
+        d = greatest_common_divisor(numerator, denominator) # To reduce the fraction, only accept integer
+        # Put the sign in front of numerator
+        if denominator < 0:
+            self.numerator = -numerator // d
+            self.denominator = -denominator // d
+        else:
+            self.numerator = numerator // d
+            self.denominator = denominator // d
 
     def __float__(self):
         return self.numerator / self.denominator
 
-    def __add__(self, other):
-        if isinstance(other, int):
-            return RationalNumber(self.numerator + self.denominator * other, self.denominator)
-        elif isinstance(other, RationalNumber):
-            return RationalNumber(self.numerator * other.denominator + self.denominator * other.numerator
-                              , self.denominator * other.denominator)
+    def __eq__(self, other):
+        if isinstance(other, RationalNumber):
+            return self.numerator * other.denominator == self.denominator * other.numerator
+        elif isinstance(other, (int, float)):
+            return float(self) == other
         else:
             return NotImplemented
 
+    def __gt__(self, other):
+        if isinstance(other, RationalNumber):
+            return self.numerator * other.denominator > self.denominator * other.numerator
+        elif isinstance(other, (int, float)):
+            return float(self) > other
+        else:
+            return NotImplemented
+
+    def __lt__(self, other):
+        if isinstance(other, RationalNumber):
+            return self.numerator * other.denominator < self.denominator * other.numerator
+        elif isinstance(other, (int, float)):
+            return float(self) < other
+        else:
+            return NotImplemented
+
+    def __add__(self, other):
+        if isinstance(other, RationalNumber):
+            return RationalNumber(self.numerator * other.denominator + self.denominator * other.numerator
+                              , self.denominator * other.denominator)
+        elif isinstance(other, (int, float)):
+            numerator, denominator = to_fraction(other)
+            return RationalNumber(self.numerator * denominator + self.denominator * numerator
+                              , self.denominator * denominator)
+        else:
+            return NotImplemented
 
     def __radd__(self, other):
-        return self.__add__(other)
+        return self + other
 
     def __sub__(self, other):
-        if isinstance(other, int):
-            return RationalNumber(self.numerator - self.denominator * other, self.denominator)
-        elif isinstance(other, RationalNumber):
+        if isinstance(other, RationalNumber):
             return RationalNumber(self.numerator * other.denominator - self.denominator * other.numerator
                               , self.denominator * other.denominator)
+        elif isinstance(other, (int, float)):
+            numerator, denominator = to_fraction(other)
+            return RationalNumber(self.numerator * denominator - self.denominator * numerator
+                              , self.denominator * denominator)
         else:
             return NotImplemented
 
     def __rsub__(self, other):
-        return self.__sub__(other) * -1
+        return (self - other) * -1
 
     def __mul__(self, other):
-        if isinstance(other, int):
-            return RationalNumber(self.numerator * other, self.denominator)
-        elif isinstance(other, RationalNumber):
+        if isinstance(other, RationalNumber):
             return RationalNumber(self.numerator * other.numerator, self.denominator * other.denominator)
+        elif isinstance(other, (int, float)):
+            numerator, denominator = to_fraction(other)
+            return RationalNumber(self.numerator * numerator, self.denominator * denominator)
         else:
             return NotImplemented
 
     def __rmul__(self, other):
-        return self.__mul__(other)
+        return self * other
 
-    def __rtruediv__(self, other):
-        if isinstance(other, int):
-            return RationalNumber(self.denominator * other, self.numerator)
-        elif isinstance(other, RationalNumber):
-            return RationalNumber(self.denominator * other.numerator, self.numerator * other.denominator)
+    def __truediv__(self, other):
+        if isinstance(other, RationalNumber):
+            return RationalNumber(self.numerator * other.denominator, self.denominator * other.numerator)
+        elif isinstance(other, (int, float)):
+            numerator, denominator = to_fraction(other)
+            return RationalNumber(denominator * self.numerator, self.denominator * numerator)
         else:
             return NotImplemented
 
-    def __truediv__(self, other):
-        return 1 / self.__rtruediv__(other)
+    def __rtruediv__(self, other):
+        if isinstance(other, RationalNumber):
+            return RationalNumber(self.denominator * other.numerator, self.numerator * other.denominator)
+        elif isinstance(other, (int, float)):
+            numerator, denominator = to_fraction(other)
+            return RationalNumber(numerator * self.denominator, denominator * self.numerator)
+        else:
+            return NotImplemented
 
     def __repr__(self):
         return f"RationalNumber({self.numerator}, {self.denominator})"

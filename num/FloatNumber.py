@@ -23,11 +23,35 @@ class FloatNumber:
             raise ValueError(f"Invalid mantissa {mantissa} given base {base} and precision {precision}.")
 
     def __float__(self):
-        return self.m * self.b ** self.e
+        return float(self.m * self.b ** self.e)
+
+    def __eq__(self, other):
+        if isinstance(other, FloatNumber):
+            return self.numerator * other.denominator == self.denominator * other.numerator
+        else:
+            return False
+
+    def __gt__(self, other):
+        if isinstance(other, FloatNumber):
+            return self.numerator * other.denominator > self.denominator * other.numerator
+        else:
+            return self.numerator > other * self.denominator
+
+    def __lt__(self, other):
+        if isinstance(other, FloatNumber):
+            return self.numerator * other.denominator < self.denominator * other.numerator
+        else:
+            return self.numerator < other * self.denominator
 
     def __add__(self, other):
-        m, e = mantissa_exponent(self.__float__() + other.__float__(), self.b, self.p)
+        m, e = to_standard(float(self) + float(other), self.b, self.p)
         return FloatNumber(m, e, self.b , self.p)
 
     def __radd__(self, other):
-        return self.__add__(other)
+        return self + other
+
+    def __repr__(self):
+        return f"FloatNumber({self.m}, {self.e}, {self.b}, {self.p})"
+
+    def __str__(self):
+        return f"{self.m} × {self.b} ^ {self.e}"

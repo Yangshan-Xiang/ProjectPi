@@ -110,6 +110,9 @@ class RationalNumber:
         else:
             return NotImplemented
 
+    def __neg__(self):
+        return RationalNumber(-self.numerator, self.denominator)
+
     def __repr__(self):
         return f"RationalNumber({self.numerator}, {self.denominator})"
 

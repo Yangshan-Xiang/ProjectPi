@@ -64,6 +64,9 @@ class FloatNumber:
         m, e = to_standard(float(other) / float(self), self.p, self.b)
         return FloatNumber(m, e, self.p, self.b)
 
+    def __neg__(self):
+        return FloatNumber(-self.m, self.e, self.p, self.b)
+
     def __repr__(self):
         return f"FloatNumber({self.m}, {self.e}, {self.p}, {self.b})"
 

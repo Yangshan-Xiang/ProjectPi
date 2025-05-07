@@ -8,6 +8,7 @@ from num.FloatNumber import *
 class TestFunctions(unittest.TestCase):
     def test_RationalNumber(self):
         self.assertEqual(str(RationalNumber(1, -2)), '-1/2')
+        self.assertEqual(-RationalNumber(1, 2), -0.5)
 
         self.assertEqual(RationalNumber(1, 2) + RationalNumber(1, 2), 1)
         self.assertEqual(RationalNumber(1, 2) - RationalNumber(1, 2), 0)
@@ -29,6 +30,7 @@ class TestFunctions(unittest.TestCase):
 
     def test_FloatNumber(self):
         self.assertEqual(str(FloatNumber(123, 2)), '123 × 10 ^ 2')
+        self.assertEqual(-FloatNumber(123, 2), -12300)
 
         self.assertEqual(FloatNumber(123, 2) + FloatNumber(123, 2), FloatNumber(246, 2))
         self.assertEqual(FloatNumber(123, 2) - FloatNumber(13, 2), 11000)

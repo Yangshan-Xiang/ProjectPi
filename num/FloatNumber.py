@@ -8,12 +8,13 @@ from auxili.utils import *
 # representation error using our custom class is the given precision
 class FloatNumber:
     """
-    A class to represent floating point numbers.
+    A class to represent floating point numbers to reduce the representation error.
 
     Args:
-
-
-
+        mantissa (int): Mantissa part of the number.
+        exponent (int): Exponent part of the number.
+        base (int): The base of the number system.
+        precision (int): Precision of the number.
     """
     # Even if the base is not 10, all the four components are still written in base-10 for simplicity
     def __init__(self, mantissa: int, exponent: int, base:int=10, precision:int=3):
@@ -58,7 +59,7 @@ class FloatNumber:
         if isinstance(other, FloatNumber):
             b, p = (self.b, self.p) if self.b ** self.p > other.b ** other.p else (other.b, other.p)
             if self.b == other.b:
-                return FloatNumber(self.m + other.m * other.b ** (other.e - self.e), self.e, b, p)
+                return FloatNumber(int(self.m + other.m * other.b ** (other.e - self.e)), self.e, b, p)
             else:
                 m, e = to_standard(float(self) + float(other), b, p)
                 return FloatNumber(m, e, b, p)
@@ -73,7 +74,7 @@ class FloatNumber:
         if isinstance(other, FloatNumber):
             b, p = (self.b, self.p) if self.b ** self.p > other.b ** other.p else (other.b, other.p)
             if self.b == other.b:
-                return FloatNumber(self.m - other.m * other.b ** (other.e - self.e), self.e, b, p)
+                return FloatNumber(int(self.m - other.m * other.b ** (other.e - self.e)), self.e, b, p)
             else:
                 m, e = to_standard(float(self) - float(other), b, p)
                 return FloatNumber(m, e, b, p)

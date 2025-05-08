@@ -16,47 +16,51 @@ def greatest_common_divisor(a:int, b:int) -> int:
     else:
         return abs(a)
 
-def to_standard(value, precision:int=3, base:int=10):
+def to_standard(number, base:int=10, digits:int=3):
     """
     A function to convert a number to its standard form by computing its mantissa and exponent.
 
     Args:
-        value: The value of the target number.
+        number: The target number.
         base (int): Then base of the number system.
-        precision (int): The maximum number of digits allowed for the mantissa.
+        digits (int): The maximum number of digits allowed for the mantissa.
 
     Returns:
         tuple[int, int]: The mantissa and exponent.
     """
-    mantissa = value
+    mantissa = number
     exponent = 0
 
-    if value == 0:
+    if number == 0:
         return 0, 0
 
-    while abs(mantissa) < base ** precision:
+    while abs(mantissa) < base ** digits:
         mantissa *= base
         exponent -= 1
 
-    while abs(mantissa) >= base ** precision:
+    while abs(mantissa) >= base ** digits:
         mantissa /= base
         exponent += 1
 
     return round(mantissa), exponent
 
-def to_fraction(value, digits:int=5):
+def to_fraction(number, digits:int=5):
     """
     A function to convert a number to its fractional form by computing its numerator and denominator.
 
     Args:
+        number: The target number.
+        digits (int): The digits for rounding.
 
     Returns:
+        tuple[int, int]: The numerator and denominator.
 
     """
-    value = round(float(value), digits)
-    s = str(value)
+    number = round(float(number), digits)
+    s = str(number)
     integer_part, fractional_part = s.split(".")
     numerator = int(integer_part + fractional_part)
     denominator = 10 ** len(fractional_part)
 
     return numerator, denominator
+

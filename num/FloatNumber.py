@@ -1,5 +1,11 @@
 from auxili.utils import *
 
+
+
+# Use two integers mantissa and exponent to represent floats and do the arithmetics to reduce
+# the floating-point representation error in python (like 0.1 + 0.1 + 0.1 != 0.3), since integers in python have
+# infinite accuracy, therefore, compare to the build-in class, the only thing that might cause
+# representation error using our custom class is the given precision
 class FloatNumber:
     """
     A class to represent floating point numbers.
@@ -9,66 +15,115 @@ class FloatNumber:
 
 
     """
-    def __init__(self, mantissa: int, exponent: int, precision:int=3, base:int=10):
+    # Even if the base is not 10, all the four components are still written in base-10 for simplicity
+    def __init__(self, mantissa: int, exponent: int, base:int=10, precision:int=3):
+        if (not isinstance(mantissa, int) or not isinstance(exponent, int)
+                or not isinstance(base, int) or not isinstance(precision, int)):
+            raise TypeError("Mantissa, exponent, base and precision must be integers.")
+        if base < 2:
+            raise ValueError("Base must be greater than 1.")
+
         self.b = base
+        self.p = precision # The maximum number of digits (according to the base) for mantissa
+
+        # Round the numbers which their mantissa have more digits than the given precision
+        while not abs(mantissa) < base ** precision:
+            mantissa = round(mantissa / base) # Surprisingly this works for rounding numbers of any base
+            exponent += 1
         self.m = mantissa
         self.e = exponent
-        self.p = precision # Valid number of digits for mantissa in given base.
-        m_min = - base ** precision + 1
-        m_max = base ** precision -1
-
-        if not isinstance(mantissa, int) or not isinstance(exponent, int) or not isinstance(base, int) or not isinstance(precision, int):
-            raise TypeError("Mantissa, exponent, base and precision must be integers.")
-        elif mantissa < m_min or mantissa > m_max:
-            raise ValueError(f"Invalid mantissa {mantissa} given base {base} and precision {precision}.")
 
     def __float__(self):
         return float(self.m * self.b ** self.e)
 
     def __eq__(self, other):
-        m, e = to_standard(float(other), self.p, self.b)
-        return m == self.m and e == self.e
+        if isinstance(other, FloatNumber) and self.b == other.b:
+            return self.m == other.m * other.b ** (other.e - self.e)
+        else:
+            return float(self) == float(other)
 
     def __gt__(self, other):
-        return float(self) > float(other)
+        if isinstance(other, FloatNumber) and self.b == other.b:
+            return self.m > other.m * other.b ** (other.e - self.e)
+        else:
+            return float(self) < float(other)
 
     def __lt__(self, other):
-        return float(self) < float(other)
+        if isinstance(other, FloatNumber) and self.b == other.b:
+            return self.m < other.m * other.b ** (other.e - self.e)
+        else:
+            return float(self) < float(other)
 
     def __add__(self, other):
-        m, e = to_standard(float(self) + float(other), self.p, self.b)
-        return FloatNumber(m, e, self.p , self.b)
+        if isinstance(other, FloatNumber):
+            b, p = (self.b, self.p) if self.b ** self.p > other.b ** other.p else (other.b, other.p)
+            if self.b == other.b:
+                return FloatNumber(self.m + other.m * other.b ** (other.e - self.e), self.e, b, p)
+            else:
+                m, e = to_standard(float(self) + float(other), b, p)
+                return FloatNumber(m, e, b, p)
+        else:
+            m, e = to_standard(float(self) + float(other), self.b, self.p)
+            return FloatNumber(m, e, self.b, self.p)
 
     def __radd__(self, other):
         return self + other
 
     def __sub__(self, other):
-        m, e = to_standard(float(self) - float(other), self.p, self.b)
-        return FloatNumber(m, e, self.p , self.b)
+        if isinstance(other, FloatNumber):
+            b, p = (self.b, self.p) if self.b ** self.p > other.b ** other.p else (other.b, other.p)
+            if self.b == other.b:
+                return FloatNumber(self.m - other.m * other.b ** (other.e - self.e), self.e, b, p)
+            else:
+                m, e = to_standard(float(self) - float(other), b, p)
+                return FloatNumber(m, e, b, p)
+        else:
+            m, e = to_standard(float(self) - float(other), self.b, self.p)
+            return FloatNumber(m, e, self.b, self.p)
 
     def __rsub__(self, other):
         return (self - other) * -1
 
+
     def __mul__(self, other):
-        m, e = to_standard(float(self) * float(other), self.p, self.b)
-        return FloatNumber(m, e, self.p, self.b)
+        if isinstance(other, FloatNumber):
+            b, p = (self.b, self.p) if self.b ** self.p > other.b ** other.p else (other.b, other.p)
+            if self.b == other.b:
+                return FloatNumber(self.m * other.m, self.e + other.e, b, p)
+            else:
+                m, e = to_standard(float(self) * float(other), b, p)
+                return FloatNumber(m, e, b, p)
+        else:
+            m, e = to_standard(float(self) * float(other), self.b, self.p)
+            return FloatNumber(m, e, self.b, self.p)
 
     def __rmul__(self, other):
         return self * other
 
     def __truediv__(self, other):
-        m, e = to_standard(float(self) / float(other), self.p, self.b)
-        return FloatNumber(m, e, self.p, self.b)
+        if isinstance(other, FloatNumber):
+            b, p = (self.b, self.p) if self.b ** self.p > other.b ** other.p else (other.b, other.p)
+            m, e = to_standard(float(self) / float(other), b, p)
+            return FloatNumber(m, e, b, p)
+        else:
+            m, e = to_standard(float(self) / float(other), self.b, self.p)
+            return FloatNumber(m, e, self.b, self.p)
 
     def __rtruediv__(self, other):
-        m, e = to_standard(float(other) / float(self), self.p, self.b)
-        return FloatNumber(m, e, self.p, self.b)
+        ratio = float(other) / float(self)
+        if isinstance(other, FloatNumber):
+            b, p = (self.b, self.p) if self.b ** self.p > other.b ** other.p else (other.b, other.p)
+            m, e = to_standard(ratio, b, p)
+            return FloatNumber(m, e, b, p)
+        else:
+            m, e = to_standard(ratio, self.b, self.p)
+            return FloatNumber(m, e, self.b, self.p)
 
     def __neg__(self):
-        return FloatNumber(-self.m, self.e, self.p, self.b)
+        return FloatNumber(-self.m, self.e, self.b, self.p)
 
     def __repr__(self):
-        return f"FloatNumber({self.m}, {self.e}, {self.p}, {self.b})"
+        return f"FloatNumber({self.m}, {self.e}, {self.b}, {self.p})"
 
     def __str__(self):
         return f"{self.m} × {self.b} ^ {self.e}"

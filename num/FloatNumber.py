@@ -4,7 +4,7 @@ from auxili.utils import *
 
 # Use two integers mantissa and exponent to represent floats and do the arithmetics to reduce
 # the floating-point representation error in python (like 0.1 + 0.1 + 0.1 != 0.3), since integers in python have
-# infinite accuracy, therefore, compare to the build-in class, the only thing that might cause
+# infinite accuracy, therefore, compared to the build-in class, the only thing that might cause
 # representation error using our custom class is the given precision
 class FloatNumber:
     """
@@ -27,6 +27,7 @@ class FloatNumber:
         self.b = base
         self.p = precision # The maximum number of digits (according to the base) for mantissa
 
+        # Normalization:
         # Round the numbers which their mantissa have more digits than the given precision
         while not abs(mantissa) < base ** precision:
             mantissa = round(mantissa / base) # Surprisingly this works for rounding numbers of any base
@@ -35,6 +36,7 @@ class FloatNumber:
         self.e = exponent
 
     def __float__(self):
+        # value = mantissa * base^exponent
         return float(self.m * self.b ** self.e)
 
     def __eq__(self, other):
@@ -55,13 +57,25 @@ class FloatNumber:
         else:
             return float(self) < float(other)
 
+    def __le__(self, other):
+        if isinstance(other, FloatNumber) and self.b == other.b:
+            return self.m <= other.m * other.b ** (other.e - self.e)
+        else:
+            return float(self) <= float(other)
+
+    def __ge__(self, other):
+        if isinstance(other, FloatNumber) and self.b == other.b:
+            return self.m >= other.m * other.b ** (other.e - self.e)
+        else:
+            return float(self) >= float(other)
+
     def __add__(self, other):
         if isinstance(other, FloatNumber):
             b, p = (self.b, self.p) if self.b ** self.p > other.b ** other.p else (other.b, other.p)
             if self.b == other.b:
                 return FloatNumber(int(self.m + other.m * other.b ** (other.e - self.e)), self.e, b, p)
             else:
-                m, e = to_standard(float(self) + float(other), b, p)
+                m, e = to_standard(float(self) + float(other), b, p) #Normalization
                 return FloatNumber(m, e, b, p)
         else:
             m, e = to_standard(float(self) + float(other), self.b, self.p)

@@ -39,10 +39,10 @@ def to_standard(number, base:int=10, digits:int=3):
         exponent -= 1
 
     while abs(mantissa) >= base ** digits:
-        mantissa /= base
+        mantissa = round(mantissa / base)
         exponent += 1
 
-    return round(mantissa), exponent
+    return mantissa, exponent
 
 def to_fraction(number, digits:int=5):
     """

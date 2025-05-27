@@ -95,7 +95,11 @@ class FloatNumber:
         if isinstance(other, FloatNumber):
             b, p = (self.b, self.p) if self.b ** self.p > other.b ** other.p else (other.b, other.p)
             if self.b == other.b:
-                return FloatNumber(int(self.m - other.m * other.b ** (other.e - self.e)), self.e, b, p)
+                # To avoid float numbers
+                if self.e >= other.e:
+                    return FloatNumber(int(self.m * self.b ** (self.e - other.e) - other.m), other.e, b, p)
+                else:
+                    return FloatNumber(int(self.m - other.m * other.b ** (other.e - self.e)), self.e, b, p)
             else:
                 m, e = to_standard(float(self) - float(other), b, p)
                 return FloatNumber(m, e, b, p)

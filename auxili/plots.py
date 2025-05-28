@@ -23,7 +23,6 @@ def plot_leibniz(num_terms=100):
         running_time.append(end - start)
         error.append(abs(leibniz_pi(i) - np.pi))
 
-
     fig, axes = plt.subplots(1, 3, figsize=(15, 5))
 
     axes[0].plot(x, y, marker='o', linestyle='-', color='b')
@@ -46,6 +45,10 @@ def plot_leibniz(num_terms=100):
 
     plt.tight_layout()
     plt.show()
+    for i in range(10):
+        print(f'Number of terms = {i+1}, Acc = {100 * (1 - error[i] / np.pi):.3f} %')
+    for i in [59, 99]:
+        print(f'Number of terms = {i+1}, Acc = {100 * (1 - error[i] / np.pi):.3f} %')
 
 
 def plot_polygon(num_iters=10):

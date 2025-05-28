@@ -36,10 +36,14 @@ class TestFunctions(unittest.TestCase):
         self.assertEqual(FloatNumber(3, -2, 2) + FloatNumber(3, -2, 10), 0.78)
         self.assertEqual(FloatNumber(123, 2) + FloatNumber(34, 2), 15700)
         self.assertEqual(FloatNumber(123, 2) + FloatNumber(340, 1), 15700)
+        self.assertEqual(FloatNumber(340, 1) + FloatNumber(123, 2), 15700)
         self.assertEqual(FloatNumber(123, 2) + FloatNumber(34, 2), FloatNumber(1230, 1, precision=4) + FloatNumber(340, 1))
 
         self.assertEqual(FloatNumber(123, 2) + FloatNumber(123, 2), FloatNumber(246, 2))
         self.assertEqual(FloatNumber(123, 2) - FloatNumber(13, 2), 11000)
+        self.assertEqual(FloatNumber(123, 2, 10, 9) - FloatNumber(13, 1, 10, 9), 12170)
+        self.assertEqual(FloatNumber(123, 2) - FloatNumber(13, 1), 12200)
+        self.assertEqual(FloatNumber(123, 1) - FloatNumber(13, 2), -70)
         self.assertEqual(FloatNumber(123, -2) * FloatNumber(3, 2), 369)
         self.assertEqual(FloatNumber(123, 2) / FloatNumber(3, 2), 41)
 

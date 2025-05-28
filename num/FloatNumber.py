@@ -23,6 +23,8 @@ class FloatNumber:
             raise TypeError("Mantissa, exponent, base and precision must be integers.")
         if base < 2:
             raise ValueError("Base must be greater than 1.")
+        if precision < 1:
+            raise ValueError("Precision must be greater than 0.")
 
         self.b = base
         self.p = precision # The maximum number of digits (according to the base) for mantissa
@@ -71,9 +73,14 @@ class FloatNumber:
 
     def __add__(self, other):
         if isinstance(other, FloatNumber):
+            # The output picks the (base, precision) pair which gives large range for mantissa
             b, p = (self.b, self.p) if self.b ** self.p > other.b ** other.p else (other.b, other.p)
             if self.b == other.b:
-                return FloatNumber(int(self.m + other.m * other.b ** (other.e - self.e)), self.e, b, p)
+                # To avoid float numbers
+                if self.e >= other.e:
+                    return FloatNumber(int(other.m + self.m * self.b ** (self.e - other.e)), other.e, b, p)
+                else:
+                    return FloatNumber(int(self.m + other.m * other.b ** (other.e - self.e)), self.e, b, p)
             else:
                 m, e = to_standard(float(self) + float(other), b, p) #Normalization
                 return FloatNumber(m, e, b, p)
@@ -88,7 +95,11 @@ class FloatNumber:
         if isinstance(other, FloatNumber):
             b, p = (self.b, self.p) if self.b ** self.p > other.b ** other.p else (other.b, other.p)
             if self.b == other.b:
-                return FloatNumber(int(self.m - other.m * other.b ** (other.e - self.e)), self.e, b, p)
+                # To avoid float numbers
+                if self.e >= other.e:
+                    return FloatNumber(int(self.m * self.b ** (self.e - other.e) - other.m), other.e, b, p)
+                else:
+                    return FloatNumber(int(self.m - other.m * other.b ** (other.e - self.e)), self.e, b, p)
             else:
                 m, e = to_standard(float(self) - float(other), b, p)
                 return FloatNumber(m, e, b, p)

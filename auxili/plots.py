@@ -1,0 +1,77 @@
+import numpy as np
+import matplotlib.pyplot as plt
+from approx.leibniz_pi import *
+from approx.polygon_pi import polygon_pi_iter
+import time
+
+def plot_leibniz(num_terms=100):
+    """
+    A function to demonstrate the result of leibniz_pi().
+
+    Parameters:
+        num_terms (int): the number of terms.
+    """
+    x = np.arange(1, num_terms+1)
+    y = []
+    error = []
+
+    running_time = []
+    for i in range(1, num_terms+1):
+        start = time.time()
+        y.append(leibniz_pi(i))
+        end = time.time()
+        running_time.append(end - start)
+        error.append(abs(leibniz_pi(i) - np.pi))
+
+    fig, axes = plt.subplots(1, 3, figsize=(15, 5))
+
+    axes[0].plot(x, y, marker='o', linestyle='-', color='b')
+    axes[0].axhline(np.pi, color='g', linestyle='--', label='np.pi')
+    axes[0].legend(loc='upper right')
+    axes[0].set_title("Approximation of π (Leibniz Formula)", fontsize=16)
+    axes[0].set_xlabel("Number of terms", fontsize=10)
+    axes[0].set_ylabel("Approximation", fontsize=10)
+
+
+    axes[1].plot(x, error, marker='o', linestyle='-', color='r')
+    axes[1].set_title("Approximation Error", fontsize=16)
+    axes[1].set_xlabel("Number of terms", fontsize=10)
+    axes[1].set_ylabel("Error", fontsize=10)
+
+    axes[2].plot(x, running_time, marker='o', linestyle='-', color='y')
+    axes[2].set_title("Running time", fontsize=16)
+    axes[2].set_xlabel("Number of terms", fontsize=10)
+    axes[2].set_ylabel("Seconds", fontsize=10)
+
+    plt.tight_layout()
+    plt.show()
+    for i in range(10):
+        print(f'Number of terms = {i+1}, Acc = {100 * (1 - error[i] / np.pi):.3f} %')
+    for i in [59, 99]:
+        print(f'Number of terms = {i+1}, Acc = {100 * (1 - error[i] / np.pi):.3f} %')
+
+
+def plot_polygon(num_iters=10):
+    """
+    A function to demonstrate the result of polygon_pi().
+
+    Parameters:
+        num_iters (int): the number of iterations.
+
+    Returns:
+
+    """
+    x = np.arange(num_iters)
+    y = []
+    for i in range(num_iters):
+        y.append(polygon_pi_iter(i))
+
+    plt.plot(x, y, marker='o', linestyle='-', color='b')
+    plt.axhline(np.pi, color='g', linestyle='--', label='np.pi')
+    plt.legend(loc='lower right')
+    plt.title("Approximation of π with Polygon", fontsize=12)
+    plt.xlabel("Number of sides", fontsize=12)
+    xtick_labels = 2 ** (x + 2)
+    plt.xticks(ticks=x, labels=xtick_labels)
+    plt.ylabel("Approximation", fontsize=12)
+    plt.show()

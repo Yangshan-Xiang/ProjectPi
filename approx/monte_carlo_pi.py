@@ -68,7 +68,7 @@ class MonteCarloPiApproximation:
         distance_squared = x_squared + y_squared
         return distance_squared <= self.one
         
-    def estimate_pi(self, num_points, verbose=False):
+    def estimate_pi(self, num_points=10000, verbose=False):
         """
         Estimate π by generating the specified number of random points.
         π ≈ 4 * (points inside circle / total points)

@@ -46,10 +46,14 @@ def plot_leibniz(num_terms=100):
 
     plt.tight_layout()
     plt.show()
-    for i in range(10):
-        print(f'Number of terms = {i+1}, Acc = {100 * (1 - error[i] / np.pi):.3f} %')
-    for i in [59, 99]:
-        print(f'Number of terms = {i+1}, Acc = {100 * (1 - error[i] / np.pi):.3f} %')
+
+    for i in range(1, 5):
+        start = time.time()
+        approx = leibniz_pi(10 ** i)
+        end = time.time()
+        error = abs(approx - np.pi)
+        print(f'{10 ** i:5d} terms, approx: {approx:.6f}, '
+          f'error: {error:.6f}, running time: {end - start:.6f} s')
 
 
 def plot_polygon(num_iters=10):

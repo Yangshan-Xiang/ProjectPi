@@ -35,8 +35,6 @@ def polygon_pi_iter(num_iters=10):
     Returns:
         float: the approximation of the value of pi.
     """
-    if num_iters > 13:
-        raise ValueError("The number of iterations must be less than or equal to 13")
     if not isinstance(num_iters, int):
         raise TypeError("The number of iterations must be an integer")
 

@@ -62,21 +62,52 @@ def plot_polygon(num_iters=10):
 
     Parameters:
         num_iters (int): the number of iterations.
-
-    Returns:
-
     """
     x = np.arange(num_iters)
     y = []
+    error = []
+    running_time = []
     for i in range(num_iters):
+        start = time.time()
         y.append(polygon_pi_iter(i))
+        end = time.time()
+        error.append(abs(polygon_pi_iter(i) - np.pi))
+        running_time.append(end - start)
 
-    plt.plot(x, y, marker='o', linestyle='-', color='b')
-    plt.axhline(np.pi, color='g', linestyle='--', label='np.pi')
-    plt.legend(loc='lower right')
-    plt.title("Approximation of π with Polygon", fontsize=12)
-    plt.xlabel("Number of sides", fontsize=12)
+
+    fig, axes = plt.subplots(1, 3, figsize=(15, 5))
+
+    axes[0].plot(x, y, marker='o', linestyle='-', color='b')
+    axes[0].axhline(np.pi, color='g', linestyle='--', label='np.pi')
+    axes[0].legend(loc='lower right')
+    axes[0].set_title("Approximation of π (Polygon)", fontsize=16)
     xtick_labels = 2 ** (x + 2)
-    plt.xticks(ticks=x, labels=xtick_labels)
-    plt.ylabel("Approximation", fontsize=12)
+    axes[0].set_xticks(x)
+    axes[0].set_xticklabels(xtick_labels)
+    axes[0].set_xlabel("Number of sides", fontsize=10)
+    axes[0].set_ylabel("Approximation", fontsize=10)
+
+    axes[1].plot(x, error, marker='o', linestyle='-', color='r')
+    axes[1].set_title("Approximation Error", fontsize=16)
+    axes[1].set_xticks(x)
+    axes[1].set_xticklabels(xtick_labels)
+    axes[1].set_xlabel("Number of sides", fontsize=10)
+    axes[1].set_ylabel("Error", fontsize=10)
+
+    axes[2].plot(x, running_time, marker='o', linestyle='-', color='y')
+    axes[2].set_title("Running time", fontsize=16)
+    axes[2].set_xticks(x)
+    axes[2].set_xticklabels(xtick_labels)
+    axes[2].set_xlabel("Number of sides", fontsize=10)
+    axes[2].set_ylabel("Seconds", fontsize=10)
+
+    plt.tight_layout()
     plt.show()
+
+    for i in range(12):
+        start = time.time()
+        approx = polygon_pi_iter(i)
+        end = time.time()
+        error = abs(approx - np.pi)
+        print(f'{2 ** (i + 2):4d} sides, approx: {approx:.10f}, '
+              f'error: {error:.10f}, running time: {end - start:.6f} s')

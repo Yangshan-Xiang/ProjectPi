@@ -6,7 +6,7 @@
 # multiplied by 4 gives the approximate value of π (area of unit circle)
 
 import random
-import numpy as np
+import math
 from num.FloatNumber import FloatNumber
 from auxili.utils import to_standard
 
@@ -51,7 +51,7 @@ def monte_carlo_pi_approx(num_points=10000, base=10, precision=16, verbose=False
     
     if total_points is None:
         raise RuntimeError("Cannot divide by 0 (no points generated)")
-        
+
     # Calculate π approximation: 4 * (points inside / total points)
     pi_approximation = four * (points_inside / total_points)
 
@@ -69,4 +69,4 @@ def print_pi_approximations(pi_approximation):
     to print the results of the approximation
     """
     print(f"π = {approximation}.__str__()")
-    print(f"Error: {abs(pi_approximation - np.pi)}")
+    print(f"Error: {abs(pi_approximation - math.pi)}")

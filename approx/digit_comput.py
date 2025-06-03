@@ -1,4 +1,4 @@
-import num.RationalNumber as RN
+from num.RationalNumber import *
 import math
 import matplotlib.pyplot as plt
 
@@ -12,13 +12,13 @@ class BBP:
         '''
     
         #approximation of Pi
-        self.approx = RN() 
+        self.approx = RationalNumber() 
         #real number of Pi, borrowed from math library and wrapped up as a RationalNumber instance
-        self.pi = RN(math.pi)
+        self.pi = RationalNumber(math.pi)
         #number of terms to use for the approximation
         self.N = num_terms 
         #error or distance between the approximation and math.pi
-        self.E = RN() 
+        self.E = RationalNumber() 
         #storage to store approximations with number of terms up to self.N
         self.storage = []
 
@@ -37,8 +37,8 @@ class BBP:
         '''
 
         for k in range(self.num_terms):
-            self.approx += RN(1, 16**k) * (
-                RN(4, 8*k+1) - RN(2, 8*k+4) - RN(1, 8*k+5) - RN(1, 8*k+6)
+            self.approx += RationalNumber(1, 16**k) * (
+                RationalNumber(4, 8*k+1) - RationalNumber(2, 8*k+4) - RationalNumber(1, 8*k+5) - RationalNumber(1, 8*k+6)
                 )
             self.storage.append(self.approx)
 

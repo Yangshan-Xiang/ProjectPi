@@ -14,7 +14,7 @@ class BBP:
         #approximation of Pi
         self.approx = RationalNumber() 
         #real number of Pi, borrowed from math library and wrapped up as a RationalNumber instance
-        self.pi = RationalNumber(math.pi)
+        self.pi = RationalNumber(math.pi*10**5, 10**5)
         #number of terms to use for the approximation
         self.N = num_terms 
         #error or distance between the approximation and math.pi

@@ -1,23 +1,63 @@
 import num.RationalNumber as RN
 import math
-
-def digit_comput_pi(num_terms):
-    '''
-    This function will use the Bailey–Borwein–Plouffe formula to approximate pi
-
-    Parameters:
-    num_terms: the number of terms used in the infinite series to approximate pi
-
-    Outputs:
-    approx: approximation of pi
-    error: the absolute difference of math.pi and approx
-    '''
+import matplotlib.pyplot as plt
 
 
-    approx = RN()
-    for k in range(num_terms):
-        approx += RN(1, 16**k) * (
-            RN(4, 8*k+1) - RN(2, 8*k+4) + RN(1, 8*k+5) - RN(1, 8*k+6)
-            )
+class BBP:
 
-    return approx, abs(approx - math.pi)
+    def __init__(self, num_terms):
+        '''
+        This is class that contains all we need with the Bailey_Borwein_plouffe formula
+        including the approximation method and the plotting method
+        '''
+    
+        #approximation of Pi
+        self.approx = RN() 
+        #real number of Pi, borrowed from math library and wrapped up as a RationalNumber instance
+        self.pi = RN(math.pi)
+        #number of terms to use for the approximation
+        self.N = num_terms 
+        #error or distance between the approximation and math.pi
+        self.E = RN() 
+        #storage to store approximations with number of terms up to self.N
+        self.storage = []
+
+
+    def digit_compute_pi(self):
+        '''
+        This function will use the Bailey–Borwein–Plouffe formula to approximate pi
+
+        Parameters:
+        self.approx: the approximation which is initially RN()
+        self.N: number of terms to approximate Pi with
+
+        Outputs:
+        self.approx: approximation of Pi with self.N terms
+        self.E: the absolute difference of math.pi and self.approx
+        '''
+
+        for k in range(self.num_terms):
+            self.approx += RN(1, 16**k) * (
+                RN(4, 8*k+1) - RN(2, 8*k+4) - RN(1, 8*k+5) - RN(1, 8*k+6)
+                )
+            self.storage.append(self.approx)
+
+        return self.approx, abs(self.approx - self.pi), self.storage
+    
+    def plot(self):
+        '''
+        This function will plot the approximations with number of terms up to self.N
+        
+        Parameters:
+        self.approx: the approximation returned by the function digit_compute_pi
+        self.storage: the different approximations corresponding to terms up to self.N, also
+        returned by the function digit_compute_pi
+        '''
+
+        plt.figure(figsize=(8, 12))
+        plt.axhline(y=self.pi, color='red', linestyle='--', label='pi')
+        plt.plot(x=len(self.storage), y=self.storage, color='blue', label='approximation')
+        plt.xlabel('number of terms')
+        plt.ylabel('approximation value')
+        plt.title('Plot of the BBP method showing convergence')
+        plt.show()

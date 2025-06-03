@@ -2,6 +2,7 @@ import unittest
 import math
 from approx.leibniz_pi import leibniz_pi
 from approx.polygon_pi import polygon_pi, polygon_pi_iter
+from approx.digit_comput import BBP
 from num.RationalNumber import *
 from num.FloatNumber import *
 
@@ -82,6 +83,10 @@ class TestFunctions(unittest.TestCase):
     def test_polygon_pi_iter(self):
         self.assertEqual(polygon_pi_iter(0), math.sqrt(2) * 2)
 
+    def test_bbp(self):
+        self.assertEqual(BBP(0), 3.133, places=3)
+        self.assertEqual(BBP(1), 3.1414, places=4)
+        self.assertEqual(BBP(2), 3.1415, places=4)
 
 if __name__ == '__main__':
     unittest.main()

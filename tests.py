@@ -2,6 +2,7 @@ import unittest
 import math
 from approx.leibniz_pi import leibniz_pi
 from approx.polygon_pi import polygon_pi, polygon_pi_iter
+from approx.monte_carlo_pi import *
 from num.RationalNumber import *
 from num.FloatNumber import *
 
@@ -86,6 +87,11 @@ class TestFunctions(unittest.TestCase):
     def test_polygon_pi_iter(self):
         self.assertEqual(polygon_pi_iter(0), math.sqrt(2) * 2)
 
+    def test_monte_carlo_pi(self):
+        for n in [1000, 10000, 100000, 1000000]:
+            result = monte_carlo_pi_approx(num_points=n)
+            self.assertAlmostEqual(float(result), math.pi, delta=0.2)
 
 if __name__ == '__main__':
     unittest.main()
+

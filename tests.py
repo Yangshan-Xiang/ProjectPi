@@ -87,6 +87,7 @@ class TestFunctions(unittest.TestCase):
         self.assertEqual(BBP(0), 3.133, places=3)
         self.assertEqual(BBP(1), 3.1414, places=4)
         self.assertEqual(BBP(2), 3.1415, places=4)
+        self.assertEqual(BBP(3), 3.14159, places=5)
 
 if __name__ == '__main__':
     unittest.main()

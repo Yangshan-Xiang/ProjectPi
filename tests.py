@@ -84,10 +84,10 @@ class TestFunctions(unittest.TestCase):
         self.assertEqual(polygon_pi_iter(0), math.sqrt(2) * 2)
 
     def test_bbp(self):
-        self.assertAlmostEqual(BBP(0), 3.133, places=3)
-        self.assertAlmostEqual(BBP(1), 3.1414, places=4)
-        self.assertAlmostEqual(BBP(2), 3.1415, places=4)
-        self.assertAlmostEqual(BBP(3), 3.14159, places=5)
+        self.assertAlmostEqual(BBP(0).__float__(), 3.133, places=3)
+        self.assertAlmostEqual(BBP(1).__float__(), 3.1414, places=4)
+        self.assertAlmostEqual(BBP(2).__float__(), 3.1415, places=4)
+        self.assertAlmostEqual(BBP(3).__float__(), 3.14159, places=5)
 
 if __name__ == '__main__':
     unittest.main()

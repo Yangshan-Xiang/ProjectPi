@@ -110,6 +110,8 @@ class FloatNumber:
     def __rsub__(self, other):
         return (self - other) * -1
 
+    def __abs__(self):
+        return FloatNumber(abs(self.m), self.e, self.b, self.p)
 
     def __mul__(self, other):
         if isinstance(other, FloatNumber):

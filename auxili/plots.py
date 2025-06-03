@@ -115,6 +115,7 @@ def plot_polygon(num_iters=10):
 
 # For the Monte Carlo method, we will have two plots: 
 # one for the accuracy and one to address the random nature of the method
+# aside from analysis plot, we will have an additional plot for illustration
 def plot_montecarlo(num_points):
     """
     A function to demonstrate the result of estimate_pi().
@@ -127,14 +128,13 @@ def plot_montecarlo(num_points):
     Returns:
         3 plots of accuracy, error and running time
     """
-    num_points = [10, 100, 1000, 10000, 100000, 1000000]
     pi_estimates = []
     errors = []
     running_times = []
 
     for n in num_points:
         start = time.time()
-        pi_est = MonteCarloPiApproximation().estimate_pi(n)
+        pi_est = monte_carlo_pi_approx(num_points=n)
         elapsed_time = time.time() - start
 
         pi_estimates.append(pi_est)
@@ -182,19 +182,36 @@ def plot_montecarlo(num_points):
     plt.tight_layout()
     plt.show()
 
-def plot_montecarlo_multiple_trials(num_trials=20, num_points=10000):
+    # Print results
+    for n in [10, 100, 1000, 10000, 100000, 1000000]:
+        start = time.time()
+        pi_est = float(monte_carlo_pi_approx(num_points=n))
+        elapsed_time = time.time() - start
+        error = abs(pi_est- np.pi)
+        print(f'N={n} points, approx: {pi_est:.10f}, '
+              f'error: {error:.10f}, running time: {elapsed_time:.6f} s')
+
+def plot_montecarlo_multiple_trials(num_trials=50, num_points=10000):
     """
     A function to show variability of the Monte Carlo method
     across multiple runs.
+
+    Parameters:
+        num_trials (int): the number of trials.
+        num_points (int): the number of points to generate.
+    
+    Returns:
+        A histogram of all the different estimated values of π.
     """
+    num_trials = 50
     estimates = []
 
     for i in range(num_trials):
-        pi_est = MonteCarloPiApproximation().estimate.pi(num_points)
+        pi_est = float(monte_carlo_pi_approx(num_points=num_points))
         estimates.append(pi_est)
 
     plt.figure()
-    plt.hist(estimates, bins=auto, edgecolor='black')
+    plt.hist(estimates, bins='auto', edgecolor='black')
     # Add line to show average of the estimated values
     plt.axvline(x=np.mean(estimates), color='r', linestyle='--', label="Mean Estimate")
     # Add line to show target value
@@ -202,10 +219,64 @@ def plot_montecarlo_multiple_trials(num_trials=20, num_points=10000):
     # Labelling
     plt.xlabel("π Estimate")
     plt.ylabel("Frequency")
-    plt.title("Distribution of π Estimates across {num_trials} Monte Carlo approximations")
+    plt.title(f"Distribution of π Estimates across {num_trials} Monte Carlo approximations")
     plt.legend()
     plt.grid(True, alpha=0.4)
     plt.show()
+
+def illustrate_montecarlo(num_points = [10, 100, 1000, 10000, 100000, 1000000]):
+    """
+    A function to visually demonstrate the Monte-Carlo method.
+ 
+    Parameters:
+         num_points (list): a list of the number of points to generate.
+    """
+    ##########################################################################
+    # CODE CITATION
+    # TITLE: Monte Carlo Method to calculate Pi
+    # AUTHOR: Kazi Abu Rousan
+    # DATE: 25 August 2022
+    # VERSION: N/A
+    # AVAILABILITY: https://www.cheenta.com/monte-carlo-method-to-calculate-pi/
+    ##########################################################################
+    fig, ax = plt.subplots(2, 3, figsize=(15, 10))
+    
+    for i, n in enumerate(num_points):
+        x = np.random.uniform(-1, 1, n)
+        y = np.random.uniform(-1, 1, n)
+        
+        pi_approximation = monte_carlo_pi_approx(num_points=n)
+        
+        # Get current subplot
+        current_ax = ax[i//3, i%3]
+        
+        current_ax.scatter(x, y, color='k', alpha=0.6, s=2) #plot the points
+        
+        circle = plt.Circle((0, 0), radius=1, fill=True, color='c', alpha=0.3)
+        circle_border = plt.Circle(
+            (0, 0), radius=1, fill=False, color='c', linewidth=2)
+        current_ax.add_patch(circle)
+        current_ax.add_patch(circle_border)
+        
+        # Plot properties and labels
+        current_ax.set_xlim(-1.01, 1.01)
+        current_ax.set_ylim(-1.01, 1.01)
+        current_ax.set_aspect('equal')
+        
+        stats = print_pi_approximations(pi_approximation)
+        title = f"N = {n:,} points\n{stats}"
+        current_ax.set_title(title)
+    
+    plt.tight_layout()
+    plt.show()
+
+
+        
+
+
+    
+    
+
 
 
 

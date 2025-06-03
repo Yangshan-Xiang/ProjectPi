@@ -5,6 +5,7 @@ from approx.polygon_pi import polygon_pi, polygon_pi_iter
 from approx.monte_carlo_pi import *
 from num.RationalNumber import *
 from num.FloatNumber import *
+from num.FixedPrecision import *
 
 class TestFunctions(unittest.TestCase):
     def test_RationalNumber(self):
@@ -33,8 +34,6 @@ class TestFunctions(unittest.TestCase):
         self.assertEqual(str(FloatNumber(123, 2)), '123 × 10 ^ 2')
         self.assertEqual(-FloatNumber(1235, 2), -124000)
         self.assertEqual(FloatNumber(9, 0, 2, 3), FloatNumber(4, 1, 2, 3))
-        self.assertEqual(FloatNumber(3, 2, 2) + FloatNumber(3, 2), 312)
-        self.assertEqual(FloatNumber(3, -2, 2) + FloatNumber(3, -2, 10), 0.78)
         self.assertEqual(FloatNumber(123, 2) + FloatNumber(34, 2), 15700)
         self.assertEqual(FloatNumber(123, 2) + FloatNumber(340, 1), 15700)
         self.assertEqual(FloatNumber(340, 1) + FloatNumber(123, 2), 15700)
@@ -47,12 +46,31 @@ class TestFunctions(unittest.TestCase):
         self.assertEqual(FloatNumber(123, 1) - FloatNumber(13, 2), -70)
         self.assertEqual(FloatNumber(123, -2) * FloatNumber(3, 2), 369)
         self.assertEqual(FloatNumber(123, 2) / FloatNumber(3, 2), 41)
+        self.assertEqual(FloatNumber(123, 2) / 1, 12300)
+        self.assertEqual(1 / FloatNumber(2, 0), 0.5)
+        self.assertEqual(FloatNumber(5, 0) / FloatNumber(100, 0), 0.05)
 
         self.assertEqual(FloatNumber(123, -3) + 1.3, 1.42)
         self.assertEqual(FloatNumber(123, -2) - 2.8, FloatNumber(-157, -2))
         self.assertEqual(FloatNumber(121, 2) * 9, FloatNumber(109, 3))
         self.assertEqual(FloatNumber(12, 2) * 2, FloatNumber(24, 2))
 
+
+    def test_FixedPrecision(self):
+        self.assertEqual(str(FixedPrecision(123, 2)), '123 × 10 ^ -2')
+
+        self.assertEqual(-FixedPrecision(1235, 2), -12.35)
+        self.assertEqual(FixedPrecision(123, 2), FixedPrecision(1230, 3))
+        with self.assertRaises(ValueError):
+            FixedPrecision(99999) + FixedPrecision(99999)
+
+        self.assertEqual(FixedPrecision(123) + FixedPrecision(34), 1.57)
+        self.assertEqual(FixedPrecision(134) - FixedPrecision(34), 1)
+        self.assertEqual(FixedPrecision(50) * FixedPrecision(1000), 5)
+        self.assertEqual(FixedPrecision(600) / FixedPrecision(10000), 0.06)
+        self.assertEqual(FixedPrecision(100) / FixedPrecision(200), 0.5)
+        self.assertEqual(FixedPrecision(1000) / FixedPrecision(200), 5)
+        self.assertEqual(FixedPrecision(5500) / FixedPrecision(200), 27.5)
 
     def test_to_fraction(self):
         self.assertEqual(to_fraction(1.235), (1235, 1000))

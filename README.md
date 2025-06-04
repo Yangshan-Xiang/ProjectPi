@@ -69,12 +69,15 @@ print(f"π ≈ {pi_polygon}")
 For the results of all of the methods please see the Jupyter notebook Demo.ipynb; which contains the explanation of the project and methods, a detailed analysis and demonstration of each method, with visualization and comparisons.
 
 ### Example Results
+Comparison of the sample size and runtime required to reach an error of around 0.001:
 ```markdown
-|  Algorithm  | Sample Size | Approximation |   Error   |  Runtime  |
-|-------------|-------------|---------------|-----------|-----------|
-|   Leibniz   | 1000 terms  | 3.140593      | 0.0010000 | 0.188270s |
-|   Polygon   | 1024 sides  | 3.141587      | 0.0000049 | 0.000005s |
-| Monte Carlo | 10000 pts   | 3.142000      | 0.0004073 | 0.340869s |
+|  Algorithm  |  Sample Size  | Approximation |   Error   |  Runtime  |
+|-------------|---------------|---------------|-----------|-----------|
+|   Leibniz   | 1,000 terms   | 3.140593      | 0.0010000 | 0.188270s |
+|   Polygon   | 64 sides      | 3.140331      | 0.0012615 | 0.000003s |
+| Monte Carlo | 1,000,000 pts | 3.142000      | 0.0014126 | 32.73590s |
+|     BBP     |  |  |  |  |
+|  Ramanujan  |  |  |  |  |
 ```
 
 ### Structure

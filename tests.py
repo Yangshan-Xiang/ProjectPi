@@ -86,7 +86,7 @@ class TestFunctions(unittest.TestCase):
     def test_bbp(self):
         self.assertAlmostEqual(float((BBP(0).digit_compute_pi()[0])), 3.133, places=3)
         self.assertAlmostEqual(float((BBP(1).digit_compute_pi()[0])), 3.1414, places=4)
-        self.assertAlmostEqual(float((BBP(2).digit_compute_pi()[0])), 3.1415, places=4)
+        self.assertAlmostEqual(float((BBP(2).digit_compute_pi()[0])), 3.1416, places=4)
         self.assertAlmostEqual(float((BBP(3).digit_compute_pi()[0])), 3.14159, places=5)
 
 if __name__ == '__main__':

@@ -31,8 +31,9 @@ The explanations of these methods, along with the results, analysis and comparis
 
 
 ## Installation
-### Prerequisites:
+### Pre-requisites:
 - Python 3.8+
+
 The following libraries:
 - unittest
 - math
@@ -65,10 +66,10 @@ print("Polygon approximation results:")
 pi_polygon = polygon_pi(precision=1e-5)
 print(f"π ≈ {pi_polygon}")
 ```
-
-For the results of all of the methods please open the Jupyter notebook Demo.ipynb; which contains the explanation of the project and methods, a detailed analysis and demonstration of each method, with visualization and comparisons.
+For the results of all of the methods please see the Jupyter notebook Demo.ipynb; which contains the explanation of the project and methods, a detailed analysis and demonstration of each method, with visualization and comparisons.
 
 ### Structure
+```markdown
 projectpi/
 ├── approx/     # Folder containing pi approximation methods
 │   ├── digit_comput.py     # BBP formula implementation (and plotting)
@@ -89,8 +90,12 @@ projectpi/
 ├── Demo.ipynb         # Final report
 ├── README.md          # This file
 └── tests.py           # unittests
+```
 
 ## Authors and acknowledgment
 Authored by the students Yangshan Xiang, Zeynep Metinkale, Christeen Ebid and Kiumars Goudarzi; with the assistance and supervision of Abdul Halim and Dr. Igor Voulis.
+
+## License
+This project is developed for educational purposes as part of the Scientific Computing practical course at Götttingen University.
 
 

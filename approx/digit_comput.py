@@ -73,12 +73,12 @@ class BBP:
         plt.ylabel('approximation value')
 
         plt.subplot(1, 3, 2)
-        plt.plot(list(range(1, 1000001, 1000)), y=self.error_storage, color='red', label='error')
+        plt.plot(list(range(1, 1000001, 1000)), self.error_storage, color='red', label='error')
         plt.xlabel('number of terms')
         plt.ylabel('error value')
 
         plt.subplot(1, 3, 3)
-        plt.plot(list(range(1, 1000001, 1000)), y=self.time_storage, color='red', label='error')
+        plt.plot(list(range(1, 1000001, 1000)), self.time_storage, color='red', label='error')
         plt.xlabel('number of terms')
         plt.ylabel('runtime')
         plt.show()

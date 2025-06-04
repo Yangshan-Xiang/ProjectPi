@@ -49,7 +49,7 @@ class BBP:
                 t1 = time.time()
                 self.time_storage.append(t1 - t0)
                 self.error_storage.append(abs(float(self.approx) - math.pi))
-                print(f'computation for {k+1} terms took {t1 - t0}')
+                print(f'computation for {k+1} terms took {t1 - t0} seconds')
             self.storage.append(float(self.approx))
 
         return self.approx, self.storage, self.error_storage, self.time_storage
@@ -64,6 +64,8 @@ class BBP:
         returned by the function digit_compute_pi
         '''
 
+        range = [(x+1)*1000 for x in range(len(self.storage))]
+
         plt.figure(figsize=(12, 4))
 
         plt.subplot(1, 3, 1)
@@ -73,12 +75,12 @@ class BBP:
         plt.ylabel('approximation value')
 
         plt.subplot(1, 3, 2)
-        plt.plot(range(1, self.N+1, 1000), self.error_storage, color='red', label='error')
+        plt.plot(range, self.error_storage, color='red', label='error')
         plt.xlabel('number of terms')
         plt.ylabel('error value')
 
         plt.subplot(1, 3, 3)
-        plt.plot(range(1, self.N+1, 1000), self.time_storage, color='red', label='error')
+        plt.plot(range, self.time_storage, color='red', label='error')
         plt.xlabel('number of terms')
         plt.ylabel('runtime')
         plt.show()

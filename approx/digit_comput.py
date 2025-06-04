@@ -44,11 +44,11 @@ class BBP:
             self.approx += RationalNumber(1, 16**k) * (
                 RationalNumber(4, 8*k+1) - RationalNumber(2, 8*k+4) - RationalNumber(1, 8*k+5) - RationalNumber(1, 8*k+6)
                 )
-            print(f'pi approximation = {float(self.approx)} with number of terms {k+1}')
             if k % 1000 == 0:
                 t1 = time.time()
                 self.time_storage.append(t1 - t0)
                 self.error_storage.append(abs(float(self.approx) - math.pi))
+                print(f'pi approximation = {float(self.approx)} with number of terms {k+1}')
                 print(f'computation for {k+1} terms took {t1 - t0} seconds')
             self.storage.append(float(self.approx))
 

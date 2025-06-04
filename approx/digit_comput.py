@@ -32,7 +32,7 @@ class BBP:
         self.E: the absolute difference of math.pi and self.approx
         '''
 
-        for k in range(self.num_terms):
+        for k in range(self.N):
             self.approx += RationalNumber(1, 16**k) * (
                 RationalNumber(4, 8*k+1) - RationalNumber(2, 8*k+4) - RationalNumber(1, 8*k+5) - RationalNumber(1, 8*k+6)
                 )

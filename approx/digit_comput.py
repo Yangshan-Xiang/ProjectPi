@@ -64,7 +64,7 @@ class BBP:
         returned by the function digit_compute_pi
         '''
 
-        range = [(x+1)*1000 for x in range(len(self.storage))]
+        range_x = [(x+1)*1000 for x in range(len(self.storage))]
 
         plt.figure(figsize=(12, 4))
 
@@ -75,12 +75,12 @@ class BBP:
         plt.ylabel('approximation value')
 
         plt.subplot(1, 3, 2)
-        plt.plot(range, self.error_storage, color='red', label='error')
+        plt.plot(range_x, self.error_storage, color='red', label='error')
         plt.xlabel('number of terms')
         plt.ylabel('error value')
 
         plt.subplot(1, 3, 3)
-        plt.plot(range, self.time_storage, color='red', label='error')
+        plt.plot(range_x, self.time_storage, color='red', label='error')
         plt.xlabel('number of terms')
         plt.ylabel('runtime')
         plt.show()

@@ -12,14 +12,14 @@ This project starts with defining and implementing custom and fully functional c
 2. Floating-Point Numbers
 3. Fixed Precision Numbers
 
-This project then uses these functions, abd implements and compares different algorithms for approximating $\pi$, such as:
+This project then uses these functions, and implements different algorithms for approximating $\pi$, such as:
 1. Leibniz Series
 2. Archimedes' Polygon Method 
 3. Monte Carlo Method
 4. BBP (Bailey-Borwein-Plouffe) Formula
 5. Ramanujan's Series
 
-The explanations of these methods, along with the results, analysis and comparison can be found in the Demo.ipynb file.
+The explanations of these methods, along with the results, demonstration and visualization, analysis and comparison of each method can be found in the final report, which is the Jupyter notebook Demo.ipynb.
 
 ### Features
 - Custom number class implementations
@@ -66,7 +66,7 @@ print("Polygon approximation results:")
 pi_polygon = polygon_pi(precision=1e-5)
 print(f"π ≈ {pi_polygon}")
 ```
-For the results of all of the methods please see the Jupyter notebook Demo.ipynb; which contains the explanation of the project and methods, a detailed analysis and demonstration of each method, with visualization and comparisons.
+For the results of all of the methods please see the Jupyter notebook Demo.ipynb.
 
 ### Example Results
 Comparison of the sample size and runtime required to reach an error of around 0.001:

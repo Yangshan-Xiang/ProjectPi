@@ -4,6 +4,6 @@ stages:
 test:
   image: python:3.12
   script:
-    - pip install matplotlib
+    - pip install matplotlib time
     - echo "Running unit tests."
     - python tests.py

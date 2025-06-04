@@ -64,7 +64,7 @@ class BBP:
         returned by the function digit_compute_pi
         '''
 
-        range_x = [(x+1)*1000 for x in range(len(self.storage))]
+        range_x = [(x+1)*1000 for x in range(len(self.time_storage))]
 
         plt.figure(figsize=(12, 4))
 

@@ -1,6 +1,7 @@
 from num.RationalNumber import *
 import math
 import matplotlib.pyplot as plt
+import time
 
 
 class BBP:

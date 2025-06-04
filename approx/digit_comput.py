@@ -17,6 +17,12 @@ class BBP:
         self.N = num_terms
         #storage to store approximations with number of terms up to self.N
         self.storage = []
+        #storage to store the time it takes for the computer to compute appriximation with 
+        #number of terms up to self.N and divisible by 1000 
+        self.time_storage = []
+        #storage to store errors corresponding to approximation with number of terms up 
+        #to self.N and divisible by 1000
+        self.error_storage = []
 
 
     def digit_compute_pi(self):
@@ -32,13 +38,20 @@ class BBP:
         self.E: the absolute difference of math.pi and self.approx
         '''
 
+        t0 = time.time()
         for k in range(self.N+1):
             self.approx += RationalNumber(1, 16**k) * (
                 RationalNumber(4, 8*k+1) - RationalNumber(2, 8*k+4) - RationalNumber(1, 8*k+5) - RationalNumber(1, 8*k+6)
                 )
+            print(f'pi approximation = {self.approx} with number of terms {k+1}')
+            if k % 1000 == 0:
+                t1 = time.time()
+                self.time_storage.append(t1 - t0)
+                self.error_storage.append(abs(float(self.approx) - math.pi))
+                print(f'computation for {k+1} terms took {t1 - t0}')
             self.storage.append(self.approx)
 
-        return self.approx, self.storage
+        return self.approx, self.storage, self.error_storage, self.time_storage
     
     def plot(self):
         '''
@@ -50,10 +63,21 @@ class BBP:
         returned by the function digit_compute_pi
         '''
 
-        plt.figure(figsize=(8, 12))
-        plt.axhline(y=self.pi, color='red', linestyle='--', label='pi')
-        plt.plot(x=len(self.storage), y=self.storage, color='blue', label='approximation')
+        plt.figure(figsize=(12, 4))
+
+        plt.subplot(1, 3, 1)
+        plt.axhline(y=math.pi, color='red', linestyle='--', label='pi')
+        plt.plot(len(self.storage), self.storage, color='blue', label='approximation')
         plt.xlabel('number of terms')
         plt.ylabel('approximation value')
-        plt.title('Plot of the BBP method showing convergence')
+
+        plt.subplot(1, 3, 2)
+        plt.plot(x=list(range(1, 1000001, 1000)), y=self.error_storage, color='red', label='error')
+        plt.xlabel('number of terms')
+        plt.ylabel('error value')
+
+        plt.subplot(1, 3, 3)
+        plt.plot(x=list(range(1, 1000001, 1000)), y=self.time_storage, color='red', label='error')
+        plt.xlabel('number of terms')
+        plt.ylabel('runtime')
         plt.show()

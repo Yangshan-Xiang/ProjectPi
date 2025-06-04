@@ -68,6 +68,15 @@ print(f"π ≈ {pi_polygon}")
 ```
 For the results of all of the methods please see the Jupyter notebook Demo.ipynb; which contains the explanation of the project and methods, a detailed analysis and demonstration of each method, with visualization and comparisons.
 
+### Example Results
+```markdown
+|  Algorithm  | Sample Size | Approximation |   Error   |  Runtime  |
+|-------------|-------------|---------------|-----------|-----------|
+|   Leibniz   | 1000 terms  | 3.140593      | 0.0010000 | 0.188270s |
+|   Polygon   | 1024 sides  | 3.141587      | 0.0000049 | 0.000005s |
+| Monte Carlo | 10000 pts   | 3.142000      | 0.0004073 | 0.340869s |
+```
+
 ### Structure
 ```markdown
 projectpi/
@@ -96,6 +105,6 @@ projectpi/
 Authored by the students Yangshan Xiang, Zeynep Metinkale, Christeen Ebid and Kiumars Goudarzi; with the assistance and supervision of Abdul Halim and Dr. Igor Voulis.
 
 ## License
-This project is developed for educational purposes as part of the Scientific Computing practical course at Götttingen University.
+This project is developed for educational purposes as part of the Scientific Computing practical course at Göttingen University.
 
 

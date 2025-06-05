@@ -3,6 +3,7 @@ import matplotlib.pyplot as plt
 from approx.leibniz_pi import *
 from approx.polygon_pi import polygon_pi_iter
 from approx.monte_carlo_pi import *
+from approx.ramanujan import *
 import time
 import math
 
@@ -272,26 +273,8 @@ def illustrate_montecarlo(num_points = [10, 100, 1000, 10000, 100000, 1000000]):
     plt.show()
 
 
-        
-
-
-    
-    
-
-
-
-def ramanujan_pi(n_terms=1):
-    total = 0
-    for k in range(n_terms):
-        numerator = math.factorial(4 * k) * (1103 + 26390 * k)
-        denominator = (math.factorial(k) ** 4) * (396 ** (4 * k))
-        total += numerator / denominator
-    factor = (2 * math.sqrt(2)) / 9801
-    return 1 / (factor * total)
-
-
 def visualize():
-    print("Visualisierung der Ramanujan-Methode")
+    print("Visualization of Ramanujan-Method")
 
     terms = list(range(1, 10))
     approximations = [ramanujan_pi(n) for n in terms]
@@ -306,7 +289,6 @@ def visualize():
     plt.grid(True)
     plt.show()
 
-visualize()
 
 
 

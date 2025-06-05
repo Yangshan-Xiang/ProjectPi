@@ -4,6 +4,7 @@ from approx.leibniz_pi import *
 from approx.polygon_pi import polygon_pi_iter
 from approx.monte_carlo_pi import *
 import time
+import math
 
 def plot_leibniz(num_terms=100):
     """
@@ -208,11 +209,6 @@ def plot_montecarlo_multiple_trials(num_trials=20, num_points=10000):
     plt.show()
 
 
-
-
-import matplotlib.pyplot as plt
-import math
-
 def ramanujan_pi(n_terms=1):
     total = 0
     for k in range(n_terms):
@@ -221,6 +217,7 @@ def ramanujan_pi(n_terms=1):
         total += numerator / denominator
     factor = (2 * math.sqrt(2)) / 9801
     return 1 / (factor * total)
+
 
 def visualize():
     print("Visualisierung der Ramanujan-Methode")

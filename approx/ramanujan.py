@@ -14,4 +14,9 @@ def ramanujan_pi(n_terms=1):
     factor = (2 * math.sqrt(2)) / 9801
     return 1 / (factor * total)
 
- 
+
+ if __name__=="__main__":
+    approx_pi =ramanujan_pi(5)
+    print("Approximation of pi using Ramanujan's method:",approx_pi)
+    print("Actual value of pi:",math.pi)
+    print("Difference:",abs(math.pi - approx_pi))

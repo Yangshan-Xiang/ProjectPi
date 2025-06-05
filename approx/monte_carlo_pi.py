@@ -1,9 +1,9 @@
 ## Approximating Pi using Monte Carlo method:
-# 1 - Generate a large number of random points within unit square [0,1]x[0,1]
-# 2 - Count how many of these points fall within the (quarter) unit circle 
-# 3 - The ratio of points inside the quarter unit circle (i.e. π / 4) to 
-# total points (i.e. area of the unit square = 1)
-# multiplied by 4 gives the approximate value of π (area of unit circle)
+# 1 - Generate a large number of random points within the square [-1,1]x[-1,1]
+# 2 - Count how many of these points fall within the unit circle 
+# 3 - The ratio of points inside unit circle (i.e. area of unit circle = π)
+# to total points (i.e. area of the unit square = 4)
+# multiplied by 4 gives the approximate value of π.
 
 import random
 import math
@@ -31,9 +31,9 @@ def monte_carlo_pi_approx(num_points=10000, base=10, precision=16, verbose=False
     total_points = FloatNumber(num_points, 0, base, precision)
     
     for i in range(num_points):
-        # Generate random points within the unit square [0,1]x[0,1] 
-        x_rand = random.random() # generates random points in [0,1)
-        y_rand = random.random()
+        # Generate random points within the square [-1,1]x[-1,1] 
+        x_rand = random.uniform(-1,1)
+        y_rand = random.uniform(-1,1)
         
         # Convert to custom float number
         x_mantissa, x_exponent = to_standard(x_rand, base, precision)
@@ -62,11 +62,12 @@ def monte_carlo_pi_approx(num_points=10000, base=10, precision=16, verbose=False
     
     return pi_approximation
 
-
 def print_pi_approximations(pi_approximation):
     """
     Function to be optionally called within the monte_carlo_pi_approx function
     to print the results of the approximation
     """
-    print(f"π = {approximation}.__str__()")
-    print(f"Error: {abs(pi_approximation - math.pi)}")
+    # Convert our approximation to float
+    pi_approx = float(pi_approximation)
+
+    return f"π ≈ {pi_approx}, Error: {abs(pi_approx - math.pi):.6f}"

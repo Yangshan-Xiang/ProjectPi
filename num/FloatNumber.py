@@ -17,7 +17,7 @@ class FloatNumber:
         precision (int): Precision of the number.
     """
     # Even if the base is not 10, all the four components are still written in base-10 for simplicity
-    def __init__(self, mantissa: int, exponent: int, base:int=10, precision:int=3):
+    def __init__(self, mantissa:int, exponent:int, base:int=10, precision:int=3):
         if (not isinstance(mantissa, int) or not isinstance(exponent, int)
                 or not isinstance(base, int) or not isinstance(precision, int)):
             raise TypeError("Mantissa, exponent, base and precision must be integers.")
@@ -38,13 +38,13 @@ class FloatNumber:
         self.e = exponent
 
     def __float__(self):
-        # value = mantissa * base^exponent
+        # value = mantissa * base ^ exponent
         return float(self.m * self.b ** self.e)
 
     def __eq__(self, other):
-        if isinstance(other, FloatNumber) and self.b == other.b:
+        if isinstance(other, FloatNumber) and self.b == other.b: # No representation error
             return self.m == other.m * other.b ** (other.e - self.e)
-        else:
+        else: # Representation error might occur
             return float(self) == float(other)
 
     def __gt__(self, other):
@@ -73,18 +73,16 @@ class FloatNumber:
 
     def __add__(self, other):
         if isinstance(other, FloatNumber):
-            # The output picks the (base, precision) pair which gives large range for mantissa
-            b, p = (self.b, self.p) if self.b ** self.p > other.b ** other.p else (other.b, other.p)
-            if self.b == other.b:
-                # To avoid float numbers
+            if self.b == other.b: # No rounding error when calculating with FloatNumber numbers
+                # that share the same base
+                p = max(self.p, other.p) # Pick the higher precision
                 if self.e >= other.e:
-                    return FloatNumber(int(other.m + self.m * self.b ** (self.e - other.e)), other.e, b, p)
+                    return FloatNumber(int(other.m + self.m * self.b ** (self.e - other.e)), other.e, self.b, p)
                 else:
-                    return FloatNumber(int(self.m + other.m * other.b ** (other.e - self.e)), self.e, b, p)
+                    return FloatNumber(int(self.m + other.m * other.b ** (other.e - self.e)), self.e, self.b, p)
             else:
-                m, e = to_standard(float(self) + float(other), b, p) #Normalization
-                return FloatNumber(m, e, b, p)
-        else:
+                raise ValueError("Operands must have the same base.")
+        else: # Rounding error occurs when calculating with numbers that are not FloatNumber
             m, e = to_standard(float(self) + float(other), self.b, self.p)
             return FloatNumber(m, e, self.b, self.p)
 
@@ -93,16 +91,14 @@ class FloatNumber:
 
     def __sub__(self, other):
         if isinstance(other, FloatNumber):
-            b, p = (self.b, self.p) if self.b ** self.p > other.b ** other.p else (other.b, other.p)
             if self.b == other.b:
-                # To avoid float numbers
+                p = max(self.p, other.p)
                 if self.e >= other.e:
-                    return FloatNumber(int(self.m * self.b ** (self.e - other.e) - other.m), other.e, b, p)
+                    return FloatNumber(int(self.m * self.b ** (self.e - other.e) - other.m), other.e, self.b, p)
                 else:
-                    return FloatNumber(int(self.m - other.m * other.b ** (other.e - self.e)), self.e, b, p)
+                    return FloatNumber(int(self.m - other.m * other.b ** (other.e - self.e)), self.e, self.b, p)
             else:
-                m, e = to_standard(float(self) - float(other), b, p)
-                return FloatNumber(m, e, b, p)
+                raise ValueError("Operands must have the same base.")
         else:
             m, e = to_standard(float(self) - float(other), self.b, self.p)
             return FloatNumber(m, e, self.b, self.p)
@@ -110,15 +106,16 @@ class FloatNumber:
     def __rsub__(self, other):
         return (self - other) * -1
 
+    def __abs__(self):
+        return FloatNumber(abs(self.m), self.e, self.b, self.p)
 
     def __mul__(self, other):
         if isinstance(other, FloatNumber):
-            b, p = (self.b, self.p) if self.b ** self.p > other.b ** other.p else (other.b, other.p)
             if self.b == other.b:
-                return FloatNumber(self.m * other.m, self.e + other.e, b, p)
+                p = max(self.p, other.p)
+                return FloatNumber(self.m * other.m, self.e + other.e, self.b, p)
             else:
-                m, e = to_standard(float(self) * float(other), b, p)
-                return FloatNumber(m, e, b, p)
+                raise ValueError("Operands must have the same base.")
         else:
             m, e = to_standard(float(self) * float(other), self.b, self.p)
             return FloatNumber(m, e, self.b, self.p)
@@ -127,22 +124,27 @@ class FloatNumber:
         return self * other
 
     def __truediv__(self, other):
+        # Rounding error is inevitable for division
         if isinstance(other, FloatNumber):
-            b, p = (self.b, self.p) if self.b ** self.p > other.b ** other.p else (other.b, other.p)
-            m, e = to_standard(float(self) / float(other), b, p)
-            return FloatNumber(m, e, b, p)
+            if self.b == other.b:
+                p = max(self.p, other.p)
+                m, e = to_standard(float(self) / float(other), self.b, p)
+                return FloatNumber(m, e, self.b, p)
+            else:
+                raise ValueError("Operands must have the same base.")
         else:
             m, e = to_standard(float(self) / float(other), self.b, self.p)
             return FloatNumber(m, e, self.b, self.p)
 
     def __rtruediv__(self, other):
-        ratio = float(other) / float(self)
         if isinstance(other, FloatNumber):
-            b, p = (self.b, self.p) if self.b ** self.p > other.b ** other.p else (other.b, other.p)
-            m, e = to_standard(ratio, b, p)
-            return FloatNumber(m, e, b, p)
+            if self.b == other.b:
+                m, e = to_standard(float(other) / float(self), self.b, max(self.p, other.p))
+                return FloatNumber(m, e, self.b, max(self.p, other.p))
+            else:
+                raise ValueError("Operands must have the same base.")
         else:
-            m, e = to_standard(ratio, self.b, self.p)
+            m, e = to_standard(float(other) / float(self), self.b, self.p)
             return FloatNumber(m, e, self.b, self.p)
 
     def __neg__(self):

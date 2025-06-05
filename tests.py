@@ -107,6 +107,11 @@ class TestFunctions(unittest.TestCase):
     def test_polygon_pi_iter(self):
         self.assertEqual(polygon_pi_iter(0), math.sqrt(2) * 2)
 
+    def test_monte_carlo_pi(self):
+        for n in [1000, 10000, 100000, 1000000]:
+            result = monte_carlo_pi_approx(num_points=n)
+            self.assertAlmostEqual(float(result), math.pi, delta=0.2)
+
     def test_bbp(self):
         self.assertAlmostEqual(float((BBP(0).digit_compute_pi()[0])), 3.133, places=3)
         self.assertAlmostEqual(float((BBP(1).digit_compute_pi()[0])), 3.1414, places=4)
@@ -116,11 +121,6 @@ class TestFunctions(unittest.TestCase):
     def test_ramanujan_accuracy(self):
         result = ramanujan_pi(5)
         self.assertAlmostEqual(result, math.pi, delta=1e-10)
-
-
-
-
-
 
 if __name__ == '__main__':
     unittest.main()

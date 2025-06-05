@@ -76,8 +76,6 @@ Comparison of the sample size and runtime required to reach an error of around 0
 |   Leibniz   | 1,000 terms   | 3.140593      | 0.0010000 | 0.188270s |
 |   Polygon   | 64 sides      | 3.140331      | 0.0012615 | 0.000003s |
 | Monte Carlo | 1,000,000 pts | 3.142000      | 0.0014126 | 32.73590s |
-|     BBP     |  |  |  |  |
-|  Ramanujan  |  |  |  |  |
 ```
 
 ### Structure
@@ -88,8 +86,9 @@ projectpi/
 │   └── leibniz_pi.py       # Leibniz series implementation
 │   └── monte_carlo_pi.py   # Monte Carlo implementation
 │   └── polygon_pi.py       # Polygon method implementation
+│   └── ramanujan.py        # Ramanujan's series implementation
 ├── auxili/
-│   ├── plots.py    # Plotting functions for Leibniz, Polygon and Monte Carlo methods
+│   ├── plots.py    # Plotting functions for Leibniz, Polygon, Monte Carlo and Ramanujan methods
 │   └── utils.py    # Additional functions utilised in implementations
 ├── num/        # Folder containing custom number classes
 │   ├── FixedPrecision.py    # Fixed precision numbers class implementation

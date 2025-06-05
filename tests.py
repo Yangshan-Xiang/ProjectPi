@@ -2,12 +2,9 @@ import unittest
 import math
 from approx.leibniz_pi import leibniz_pi
 from approx.polygon_pi import polygon_pi, polygon_pi_iter
-<<<<<<< Updated upstream
 from approx.monte_carlo_pi import *
-from ramanujan import ramanujan_pi
-=======
+from approx.ramanujan import *
 from approx.digit_comput import BBP
->>>>>>> Stashed changes
 from num.RationalNumber import *
 from num.FloatNumber import *
 from num.FixedPrecision import *
@@ -116,7 +113,6 @@ class TestFunctions(unittest.TestCase):
         self.assertAlmostEqual(float((BBP(2).digit_compute_pi()[0])), 3.1416, places=4)
         self.assertAlmostEqual(float((BBP(3).digit_compute_pi()[0])), 3.14159, places=5)
 
-<<<<<<< Updated upstream
     def test_ramanujan_accuracy(self):
         result = ramanujan_pi(5)
         self.assertAlmostEqual(result, math.pi, delta=1e-10)
@@ -126,7 +122,5 @@ class TestFunctions(unittest.TestCase):
 
 
 
-=======
 if __name__ == '__main__':
     unittest.main()
->>>>>>> Stashed changes

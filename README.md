@@ -25,7 +25,7 @@ The explanations of these methods, along with the results, demonstration and vis
 - Custom number class implementations
 - Comprehensive unit testing
 - Multiple $\pi$ approximation algorithms
-- Visualisation of results
+- Visualization of results
 - Performance comparison between methods
 - Descriptive Jupyter notebook demonstrations
 
@@ -38,7 +38,7 @@ The following libraries:
 - unittest
 - math
 - time
-- matplotlib.pylot
+- matplotlib.pyplot
 - numpy
 
 ### Setup:
